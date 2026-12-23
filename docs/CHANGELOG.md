@@ -7,3 +7,4 @@
 - Slicer settings now from Aslam's Orca preset FPX FP02 0.6 nozzle: 0.24 mm layers, 0.6 mm lines, 2 walls, 3 top / 3 bottom, 15% cubic, auto supports, skirt. Supports add grams (overhang test shape: 6.0 g without, 15.9 g with).
 - 20 mm cube now 3.9 g. Still in test mode (banner) until checked against real prints.
 - Added from Aslam's answers: first layer 0.3 mm, skirt 2 loops, Normal (auto) supports, threshold 35 deg (Cura support_angle 55). Cube 3.9 g; overhang shape 5.9 g / 15.8 g with supports.
+- Calibration: page ~15% heavier than Orca on his models (his check, Dec 23); grams now divided by 1.15 (gramsCorrection in config.js). 20 mm cube now ~3.4 g.

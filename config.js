@@ -12,6 +12,10 @@ export const CONFIG = {
   // PLA density used to turn sliced volume (mm3) into grams.
   densityGPerCm3: 1.24,
 
+  // Calibration: Aslam's check (Dec 23) found the page ~15% heavier than Orca on his models,
+  // so sliced grams are divided by 1.15. Recheck after any settings change.
+  gramsCorrection: 1 / 1.15,
+
   // Shipping (store settings, Dec 20): Cairo 90, everywhere else 135.
   shipping: { 'القاهرة': 90, 'محافظة أخرى': 135 },
 

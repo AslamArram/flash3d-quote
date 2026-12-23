@@ -40,7 +40,7 @@ async function handle(file) {
   try { dims = preview(buf.slice(0), ext); } catch (e) { console.error(e); return showError('تعذّر قراءة الملف. تأكد أنه ملف مجسم سليم.', e); }
   try {
     const usage = await slice(buf.slice(0), ext);
-    const grams = gramsFromUsage(usage.filamentUsage, CONFIG.densityGPerCm3);
+    const grams = gramsFromUsage(usage.filamentUsage, CONFIG.densityGPerCm3) * (CONFIG.gramsCorrection ?? 1);
     if (!(grams > 0)) throw new Error('zero volume');
     quote = { fileName: file.name, ext, grams, hours: usage.printTime / 3600, dims };
     render();
