@@ -25,7 +25,8 @@ const drop = $('drop');
 drop.addEventListener('drop', (e) => e.dataTransfer.files[0] && handle(e.dataTransfer.files[0]));
 $('file').addEventListener('change', (e) => e.target.files[0] && handle(e.target.files[0]));
 
-function showError(msg) { $('error').textContent = msg; $('error').hidden = !msg; }
+const DEBUG = new URLSearchParams(location.search).has('debug');
+function showError(msg, err) { $('error').textContent = msg + (DEBUG && err ? ` [${err.name}: ${err.message}]` : ''); $('error').hidden = !msg; }
 
 async function handle(file) {
   showError('');
@@ -36,7 +37,7 @@ async function handle(file) {
   $('fileInfo').textContent = `${file.name} • ${(file.size / 1024 / 1024).toFixed(1)} ميجا`;
   const buf = await file.arrayBuffer();
   let dims;
-  try { dims = preview(buf.slice(0), ext); } catch (e) { console.error(e); return showError('تعذّر قراءة الملف. تأكد أنه ملف مجسم سليم.'); }
+  try { dims = preview(buf.slice(0), ext); } catch (e) { console.error(e); return showError('تعذّر قراءة الملف. تأكد أنه ملف مجسم سليم.', e); }
   try {
     const usage = await slice(buf.slice(0), ext);
     const grams = gramsFromUsage(usage.filamentUsage, CONFIG.densityGPerCm3);
@@ -45,7 +46,7 @@ async function handle(file) {
     render();
   } catch (e) {
     console.error(e);
-    showError('تعذّر حساب الوزن لهذا الملف. أرسله لنا على واتساب وسنحسبه يدويًا.');
+    showError('تعذّر حساب الوزن لهذا الملف. أرسله لنا على واتساب وسنحسبه يدويًا.', e);
   } finally { $('progress').hidden = true; }
 }
 
