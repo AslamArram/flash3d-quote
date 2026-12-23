@@ -1,0 +1,55 @@
+// Turns the page's slicer settings into CuraEngine overrides.
+// CuraEngine does not work out dependent settings the way the Cura app does,
+// so values like infill_line_distance are computed here.
+
+// Lines per infill cell, as the Cura app uses for infill_line_distance.
+const PATTERN_FACTOR = {
+  grid: 2, lines: 1, zigzag: 1, triangles: 3, trihexagon: 3, cubic: 3,
+  cubicsubdiv: 3, tetrahedral: 2, quarter_cubic: 2, concentric: 1,
+  cross: 1, cross_3d: 1, gyroid: 1, lightning: 1,
+};
+
+export function infillLineDistance(lineWidth, percent, pattern) {
+  if (!percent || percent <= 0) return 0;
+  const factor = PATTERN_FACTOR[pattern] ?? 1;
+  return (lineWidth * 100 / percent) * factor;
+}
+
+export function buildOverrides(s) {
+  const lw = String(s.lineWidth);
+  const g = (key, value) => ({ key, value: String(value) });
+  const e0 = (key, value) => ({ key, value: String(value), scope: 'e0' });
+  const list = [
+    g('layer_height', s.layerHeight),
+    g('layer_height_0', s.firstLayerHeight),
+    g('infill_sparse_thickness', s.layerHeight),
+    g('wall_line_count', s.wallCount),
+    g('top_layers', s.topLayers),
+    g('bottom_layers', s.bottomLayers),
+    g('initial_bottom_layers', s.bottomLayers),
+    g('infill_sparse_density', s.infillPercent),
+    g('infill_pattern', s.infillPattern),
+    g('infill_line_distance', infillLineDistance(s.lineWidth, s.infillPercent, s.infillPattern)),
+    g('wall_line_width_0', lw), g('wall_line_width_x', lw), g('skin_line_width', lw),
+    g('infill_line_width', lw), g('skirt_brim_line_width', lw), g('support_line_width', lw),
+    g('adhesion_type', s.adhesion),
+    g('support_enable', s.supports ? 'true' : 'false'),
+    g('center_object', 'true'),
+    // Large build volume so quoting never fails on size; size is checked separately.
+    g('machine_width', 2000), g('machine_depth', 2000), g('machine_height', 2000),
+    g('material_diameter', s.filamentDiameter),
+    e0('material_diameter', s.filamentDiameter),
+    e0('machine_nozzle_size', s.nozzle),
+  ];
+  return list;
+}
+
+// CuraEngine metadata.filamentUsage is in mm3 (checked: a 20 mm cube at 100% infill gives ~8000).
+export function gramsFromUsage(mm3, density) {
+  return (mm3 / 1000) * density;
+}
+
+export function priceFor(grams, hours, qty, cfg) {
+  const each = Math.max(cfg.minimumPrice || 0, grams * cfg.pricePerGram + hours * (cfg.pricePerHour || 0));
+  return Math.ceil(each) * qty;
+}

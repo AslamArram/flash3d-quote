@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Flash3D | عرض سعر فوري للطباعة ثلاثية الأبعاد</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">FLASH<span>3D</span></div>
+  <div class="sub">ارفع ملف المجسم واعرف الوزن والسعر فورًا</div>
+</header>
+<div id="testBanner" class="banner" hidden>نسخة تجريبية: الأسعار هنا للتجربة فقط وليست عرض سعر نهائي.</div>
+
+<main>
+  <section class="card">
+    <label id="drop" class="drop" for="file">
+      <input id="file" type="file" accept=".stl,.obj,.3mf" hidden>
+      <strong>اسحب الملف هنا أو اضغط للاختيار</strong>
+      <small>STL أو OBJ أو 3MF، حتى <span id="maxMB"></span> ميجا</small>
+    </label>
+    <div id="viewer" class="viewer" hidden></div>
+    <p id="fileInfo" class="muted"></p>
+    <div id="progress" class="progress" hidden><div></div><span>جاري الحساب…</span></div>
+    <p id="error" class="error" hidden></p>
+  </section>
+
+  <section id="result" class="card" hidden>
+    <div class="tiles">
+      <div class="tile"><small>الوزن التقريبي</small><b id="grams">-</b><small>جرام</small></div>
+      <div class="tile"><small>سعر القطعة</small><b id="each">-</b><small class="cur"></small></div>
+      <div class="tile"><small>المقاس</small><b id="dims">-</b><small>مم</small></div>
+    </div>
+    <div class="row">
+      <label>العدد <input id="qty" type="number" min="1" value="1"></label>
+      <label>المحافظة <select id="gov"></select></label>
+    </div>
+    <div class="total">
+      <div>المنتج: <b id="sub">-</b></div>
+      <div>الشحن: <b id="ship">-</b></div>
+      <div class="big">الإجمالي: <b id="total">-</b></div>
+    </div>
+    <p class="muted">الخامة PLA. السعر محسوب من وزن الطباعة الفعلي بعد التقطيع.</p>
+  </section>
+
+  <section id="orderBox" class="card" hidden>
+    <h2>اطلب الطباعة</h2>
+    <form id="order">
+      <label>الاسم <input name="name" required></label>
+      <label>رقم الموبايل <input name="phone" required inputmode="tel" pattern="[0-9+ ]{8,15}"></label>
+      <label>اللون المطلوب <input name="color" placeholder="مثال: أسود"></label>
+      <label>ملاحظات <textarea name="notes" rows="2"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off">
+      <button type="submit">إرسال الطلب</button>
+    </form>
+    <p id="sent" class="ok" hidden></p>
+  </section>
+</main>
+<footer class="muted">Flash3D • القاهرة</footer>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
