@@ -26,13 +26,13 @@ export const CONFIG = {
 
   // Printer and process settings passed to the Cura engine.
   // From Aslam's Orca preset "FPX FP02 0.6 nozzle" (his answers, Dec 23).
-  // Not asked yet: first layer height (set = layer height), skirt loops (Cura default 1),
-  // support overhang angle (Cura default 50 deg), build volume.
+  // First layer 0.3 mm, skirt 2 loops, Normal (auto) supports, threshold 35 deg (his answers).
+  // Not asked yet: build volume, filament density.
   slicer: {
     placeholder: false,
     printer: 'FPX FP02',
     layerHeight: 0.24,
-    firstLayerHeight: 0.24,
+    firstLayerHeight: 0.3,
     lineWidth: 0.6,
     nozzle: 0.6,
     wallCount: 2,
@@ -43,8 +43,12 @@ export const CONFIG = {
     // Grams come from sliced volume, so filament diameter does not change the weight.
     filamentDiameter: 1.75,
     supports: true,
+    supportType: 'normal', // Orca 'Normal (auto)' (his answer)
     supportInfillPercent: 15,
+    // Orca threshold angle is measured from horizontal; Cura's support_angle from vertical (90 - 35).
+    supportThresholdDeg: 35,
     adhesion: 'skirt',
+    skirtLoops: 2,
     // Printer build volume in mm (used to warn when a model is too big). 0 = not set.
     bed: { x: 0, y: 0, z: 0 },
   },

@@ -33,7 +33,10 @@ export function buildOverrides(s) {
     g('wall_line_width_0', lw), g('wall_line_width_x', lw), g('skin_line_width', lw),
     g('infill_line_width', lw), g('skirt_brim_line_width', lw), g('support_line_width', lw),
     g('adhesion_type', s.adhesion),
+    g('skirt_line_count', s.skirtLoops ?? 1),
     g('support_enable', s.supports ? 'true' : 'false'),
+    g('support_angle', 90 - (s.supportThresholdDeg ?? 40)),
+    g('support_structure', s.supportType === 'tree' ? 'tree' : 'normal'),
     // Support spacing is derived in the Cura app; zigzag support = 1 line per cell.
     g('support_infill_rate', s.supportInfillPercent ?? 15),
     g('support_line_distance', infillLineDistance(s.lineWidth, s.supportInfillPercent ?? 15, 'zigzag')),
