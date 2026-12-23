@@ -10,3 +10,4 @@
 - Calibration: page ~15% heavier than Orca on his models (his check, Dec 23); grams now divided by 1.15 (gramsCorrection in config.js). 20 mm cube now ~3.4 g.
 - WhatsApp button: orders open WhatsApp to 01028761980 with the quote filled in.
 - Order button opens WhatsApp (falls back to the same tab if pop-ups are blocked), message includes phone and notes, and asks the customer to send the model file there. Quotes are not saved to the sheet (his choice: WhatsApp is enough).
+- Live (his "Go live", Dec 23): test banner off, search engines allowed.

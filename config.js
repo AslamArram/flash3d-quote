@@ -1,7 +1,7 @@
 // Flash3D quote page settings. Change values here; the page reads them on load.
 export const CONFIG = {
   // Shows the "test version" banner. Turn off once quotes match real prints.
-  testMode: true,
+  testMode: false, // live since Dec 23 (his "Go live")
 
   // Price rule (Aslam, Dec 23): 3 EGP per gram of PLA. No hourly rate or minimum for now.
   pricePerGram: 3,
