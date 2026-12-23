@@ -34,6 +34,10 @@ export function buildOverrides(s) {
     g('infill_line_width', lw), g('skirt_brim_line_width', lw), g('support_line_width', lw),
     g('adhesion_type', s.adhesion),
     g('support_enable', s.supports ? 'true' : 'false'),
+    // Support spacing is derived in the Cura app; zigzag support = 1 line per cell.
+    g('support_infill_rate', s.supportInfillPercent ?? 15),
+    g('support_line_distance', infillLineDistance(s.lineWidth, s.supportInfillPercent ?? 15, 'zigzag')),
+    g('support_initial_layer_line_distance', infillLineDistance(s.lineWidth, s.supportInfillPercent ?? 15, 'zigzag')),
     g('center_object', 'true'),
     // Large build volume so quoting never fails on size; size is checked separately.
     g('machine_width', 2000), g('machine_depth', 2000), g('machine_height', 2000),

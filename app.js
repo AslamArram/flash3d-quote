@@ -12,7 +12,7 @@ const fmt = (n) => Math.round(n).toLocaleString('en-US');
 let quote = null;
 
 $('maxMB').textContent = CONFIG.maxFileMB;
-$('testBanner').hidden = !CONFIG.slicer.placeholder;
+$('testBanner').hidden = !CONFIG.testMode;
 document.querySelectorAll('.cur').forEach((e) => (e.textContent = CONFIG.currency));
 for (const [name, fee] of Object.entries(CONFIG.shipping)) {
   $('gov').append(new Option(`${name} (${fee} ${CONFIG.currency})`, name));
@@ -143,7 +143,7 @@ $('order').addEventListener('submit', async (e) => {
     name: f.get('name').trim(), phone: f.get('phone').trim(), color: f.get('color').trim(), notes: f.get('notes').trim(),
     fileName: quote.fileName, grams: +quote.grams.toFixed(1), dims: `${fmt(quote.dims.x)}x${fmt(quote.dims.y)}x${fmt(quote.dims.z)}`,
     qty: quote.qty, each: quote.each, shipping: quote.ship, total: quote.total, governorate: quote.gov,
-    test: !!CONFIG.slicer.placeholder,
+    test: !!CONFIG.testMode,
   };
   const btn = e.target.querySelector('button'); btn.disabled = true;
   try {

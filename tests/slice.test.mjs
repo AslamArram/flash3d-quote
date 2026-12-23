@@ -8,6 +8,7 @@ const { CuraWASM } = require(process.argv[2] + '/node_modules/@toybox-labs/cura-
 const assert = (c, m) => { if (!c) { console.error('FAIL', m); process.exit(1); } console.log('ok', m); };
 
 assert(infillLineDistance(0.4, 20, 'grid') === 4, 'grid 20% line distance 4 mm');
+assert(Math.abs(infillLineDistance(0.6, 15, 'cubic') - 12) < 1e-9, 'cubic 15% at 0.6 mm = 12 mm');
 assert(infillLineDistance(0.4, 0, 'grid') === 0, '0% infill gives 0');
 assert(priceFor(10.2, 0, 2, CONFIG) === 62, '10.2 g x 3 EGP rounded up, x2');
 

@@ -4,3 +4,5 @@
 - Quoting keeps working when the browser has no 3D preview (WebGL). `?debug` shows error details.
 - Live test on GitHub Pages: 20 mm cube = 3.3 g, 11 EGP, total 101 EGP with Cairo shipping (stand-in settings).
 - Fixed sideways scroll on phones (hidden bot-trap field).
+- Slicer settings now from Aslam's Orca preset FPX FP02 0.6 nozzle: 0.24 mm layers, 0.6 mm lines, 2 walls, 3 top / 3 bottom, 15% cubic, auto supports, skirt. Supports add grams (overhang test shape: 6.0 g without, 15.9 g with).
+- 20 mm cube now 3.9 g. Still in test mode (banner) until checked against real prints.

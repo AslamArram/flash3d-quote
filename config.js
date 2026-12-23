@@ -1,5 +1,8 @@
 // Flash3D quote page settings. Change values here; the page reads them on load.
 export const CONFIG = {
+  // Shows the "test version" banner. Turn off once quotes match real prints.
+  testMode: true,
+
   // Price rule (Aslam, Dec 23): 3 EGP per gram of PLA. No hourly rate or minimum for now.
   pricePerGram: 3,
   pricePerHour: 0,
@@ -22,22 +25,27 @@ export const CONFIG = {
   maxFileMB: 50,
 
   // Printer and process settings passed to the Cura engine.
-  // PLACEHOLDERS until Aslam's Orca printer/process presets arrive. Do not treat as his settings.
+  // From Aslam's Orca preset "FPX FP02 0.6 nozzle" (his answers, Dec 23).
+  // Not asked yet: first layer height (set = layer height), skirt loops (Cura default 1),
+  // support overhang angle (Cura default 50 deg), build volume.
   slicer: {
-    placeholder: true,
-    layerHeight: 0.2,
-    firstLayerHeight: 0.2,
-    lineWidth: 0.4,
-    nozzle: 0.4,
+    placeholder: false,
+    printer: 'FPX FP02',
+    layerHeight: 0.24,
+    firstLayerHeight: 0.24,
+    lineWidth: 0.6,
+    nozzle: 0.6,
     wallCount: 2,
-    topLayers: 4,
+    topLayers: 3,
     bottomLayers: 3,
     infillPercent: 15,
-    infillPattern: 'grid',
+    infillPattern: 'cubic',
+    // Grams come from sliced volume, so filament diameter does not change the weight.
     filamentDiameter: 1.75,
-    supports: false,
-    adhesion: 'none',
-    // Printer build volume in mm (used to warn when a model is too big).
+    supports: true,
+    supportInfillPercent: 15,
+    adhesion: 'skirt',
+    // Printer build volume in mm (used to warn when a model is too big). 0 = not set.
     bed: { x: 0, y: 0, z: 0 },
   },
 };
