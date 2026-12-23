@@ -50,29 +50,45 @@ async function handle(file) {
 }
 
 // ---------- 3D preview ----------
-let renderer, scene, camera, controls, mesh;
-function preview(buf, ext) {
-  const box = $('viewer'); box.hidden = false;
-  if (!renderer) {
-    renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setPixelRatio(window.devicePixelRatio);
-    box.append(renderer.domElement);
-    scene = new THREE.Scene(); scene.background = new THREE.Color(0x111111);
-    camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100000);
-    controls = new OrbitControls(camera, renderer.domElement);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x333333, 2));
-    const d = new THREE.DirectionalLight(0xffffff, 1.5); d.position.set(1, 2, 3); scene.add(d);
-    const loop = () => { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); };
-    loop();
-    new ResizeObserver(() => { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }).observe(box);
-  }
-  if (mesh) scene.remove(mesh);
+let renderer, scene, camera, controls, mesh, glFailed = false;
+function parseModel(buf, ext) {
   const mat = new THREE.MeshStandardMaterial({ color: 0xffd400, roughness: 0.6 });
-  if (ext === 'stl') mesh = new THREE.Mesh(new STLLoader().parse(buf), mat);
-  else if (ext === 'obj') mesh = new OBJLoader().parse(new TextDecoder().decode(buf));
-  else mesh = new ThreeMFLoader().parse(buf);
-  mesh.traverse((o) => { if (o.isMesh) o.material = mat; });
-  // 3MF and most CAD exports are Z-up; show them standing.
+  let obj;
+  if (ext === 'stl') obj = new THREE.Mesh(new STLLoader().parse(buf), mat);
+  else if (ext === 'obj') obj = new OBJLoader().parse(new TextDecoder().decode(buf));
+  else obj = new ThreeMFLoader().parse(buf);
+  obj.traverse((o) => { if (o.isMesh) o.material = mat; });
+  return obj;
+}
+function setupViewer(box) {
+  if (renderer || glFailed) return !!renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+  } catch (e) { console.warn('3D preview unavailable', e); glFailed = true; return false; }
+  renderer.setPixelRatio(window.devicePixelRatio);
+  box.append(renderer.domElement);
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x111111);
+  camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100000);
+  controls = new OrbitControls(camera, renderer.domElement);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x333333, 2));
+  const d = new THREE.DirectionalLight(0xffffff, 1.5); d.position.set(1, 2, 3); scene.add(d);
+  const loop = () => { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); };
+  loop();
+  new ResizeObserver(() => { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }).observe(box);
+  return true;
+}
+function preview(buf, ext) {
+  const obj = parseModel(buf, ext);
+  // Size in the file's own axes (Z = height when printed as drawn).
+  obj.updateMatrixWorld(true);
+  const raw = new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3());
+  const dims = { x: raw.x, y: raw.y, z: raw.z };
+  if (!(dims.x > 0 || dims.y > 0 || dims.z > 0)) throw new Error('empty model');
+  const box = $('viewer'); box.hidden = false;
+  if (!setupViewer(box)) { box.hidden = true; return dims; }
+  if (mesh) scene.remove(mesh);
+  mesh = obj;
+  // Files are Z-up; show them standing.
   mesh.rotation.x = -Math.PI / 2;
   scene.add(mesh);
   const bb = new THREE.Box3().setFromObject(mesh);
@@ -80,8 +96,7 @@ function preview(buf, ext) {
   mesh.position.sub(center);
   const r = Math.max(size.x, size.y, size.z) || 1;
   camera.position.set(r * 1.2, r * 0.9, r * 1.4); controls.target.set(0, 0, 0);
-  // Report X × Y × Z in the file's own axes (Z = height when printed as drawn).
-  return { x: size.x, y: size.z, z: size.y };
+  return dims;
 }
 
 // ---------- slicing ----------
