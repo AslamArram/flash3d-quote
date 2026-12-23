@@ -151,11 +151,16 @@ $('order').addEventListener('submit', async (e) => {
       await fetch(CONFIG.quoteEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data) });
     }
     lastSend = Date.now();
-    $('sent').textContent = CONFIG.quoteEndpoint ? 'تم استلام طلبك. سنتواصل معك قريبًا.' : 'نسخة تجريبية: الطلب لم يُرسل.';
-    $('sent').hidden = false;
     if (CONFIG.whatsappNumber) {
-      const msg = `طلب طباعة من Flash3D\nالملف: ${data.fileName}\nالوزن: ${data.grams} جرام\nالعدد: ${data.qty}\nاللون: ${data.color || '-'}\nالإجمالي: ${data.total} ج.م (شامل شحن ${data.shipping})\nالاسم: ${data.name}\nالمحافظة: ${data.governorate}\n\nسأرسل ملف المجسم هنا.`;
-      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+      const msg = `طلب طباعة من Flash3D\nالملف: ${data.fileName}\nالوزن: ${data.grams} جرام\nالعدد: ${data.qty}\nاللون: ${data.color || '-'}\nالإجمالي: ${data.total} ج.م (شامل شحن ${data.shipping})\nالاسم: ${data.name}\nالموبايل: ${data.phone}\nالمحافظة: ${data.governorate}${data.notes ? `\nملاحظات: ${data.notes}` : ''}\n\nسأرسل ملف المجسم في هذه المحادثة.`;
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      $('sent').innerHTML = 'اضغط إرسال في واتساب، ثم أرسل ملف المجسم في نفس المحادثة. <a id="waLink" target="_blank" rel="noopener">افتح واتساب</a>';
+      $('waLink').href = url;
+      $('sent').hidden = false;
+      if (!window.open(url, '_blank')) location.href = url;
+    } else {
+      $('sent').textContent = CONFIG.quoteEndpoint ? 'تم استلام طلبك. سنتواصل معك قريبًا.' : 'نسخة تجريبية: الطلب لم يُرسل.';
+      $('sent').hidden = false;
     }
   } catch (err) {
     console.error(err); showError('تعذّر إرسال الطلب. حاول مرة أخرى.');

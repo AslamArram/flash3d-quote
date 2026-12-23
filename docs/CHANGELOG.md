@@ -9,3 +9,4 @@
 - Added from Aslam's answers: first layer 0.3 mm, skirt 2 loops, Normal (auto) supports, threshold 35 deg (Cura support_angle 55). Cube 3.9 g; overhang shape 5.9 g / 15.8 g with supports.
 - Calibration: page ~15% heavier than Orca on his models (his check, Dec 23); grams now divided by 1.15 (gramsCorrection in config.js). 20 mm cube now ~3.4 g.
 - WhatsApp button: orders open WhatsApp to 01028761980 with the quote filled in.
+- Order button opens WhatsApp (falls back to the same tab if pop-ups are blocked), message includes phone and notes, and asks the customer to send the model file there. Quotes are not saved to the sheet (his choice: WhatsApp is enough).
