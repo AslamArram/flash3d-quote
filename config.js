@@ -23,7 +23,7 @@ export const CONFIG = {
   quoteEndpoint: '',
 
   // WhatsApp number in international form, digits only (e.g. 2010...). Empty = button hidden.
-  whatsappNumber: '',
+  whatsappNumber: '201028761980', // 01028761980, store footer (his pick Dec 23)
 
   // Largest file a customer can drop, in MB.
   maxFileMB: 50,
