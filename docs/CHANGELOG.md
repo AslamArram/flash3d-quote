@@ -1,5 +1,6 @@
 # Changelog
 ## 2026-12-27
+- Live (Aslam's "Put it live", 10:01 PM): plate turning, material menu (PLA 3 / PETG 4 / TPU 6) and colour menu replace the old page. Old page kept at /classic/ (noindex) and in commit 1822a26; to roll back, copy classic/index.html and classic/app.js back to the root and fix their ../ paths. Cache v=15.
 - 50 EGP minimum now only raises a price, never lowers it (matters for PETG/TPU; PLA prices unchanged).
 - Trial page: material menu PLA 3 / PETG 4 / TPU 6 EGP per gram (Aslam's prices), colour menu per material in Arabic, WhatsApp gets his English colour name plus the Arabic one and the material. Densities: PETG 1.27 (Prusament datasheet), TPU 1.20 (Bambu TPU 95A datasheet). Colour list is a draft he hasn't confirmed.
 - Trial page /preview/ (not live, not linked): model shown on a 420 x 420 mm plate (Elegoo Neptune 4 Max, Aslam's answer); customer turns it with buttons (90° around X, Y, Z, reset) or taps a face to put it down. Weight and price are worked out again from the chosen position; the order button waits until that finishes. WhatsApp text gets a line with the turns (fixed X, then Y, then Z). Live page unchanged. Tests: tests/placement.test.mjs (T shape 13.8 g as drawn, 5.6 g flipped).

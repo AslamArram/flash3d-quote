@@ -5,7 +5,7 @@ import fs from 'fs';
 import { createRequire } from 'module';
 import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
-import { mergedPositions, orient, toBinarySTL, turn, faceDown, plateAngles, placementText } from '../preview/placement.js';
+import { mergedPositions, orient, toBinarySTL, turn, faceDown, plateAngles, placementText } from '../placement.js';
 import { buildOverrides, gramsFromUsage } from '../slicer-settings.js';
 import { CONFIG } from '../config.js';
 const require = createRequire(import.meta.url);

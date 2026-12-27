@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flash3D | عرض سعر فوري للطباعة ثلاثية الأبعاد</title>
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=15">
+<style>
+[hidden]{display:none!important}
+.place{display:grid;gap:8px;margin-top:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{flex:1 1 30%;padding:10px 6px;font-size:14px;background:#111;color:var(--y);border:1px solid var(--y)}
+.warn{color:#ffb84d}
+.stale{opacity:.45}
+</style>
 </head>
 <body>
 <header class="top">
@@ -21,6 +29,19 @@
       <small>STL أو OBJ أو 3MF، حتى <span id="maxMB"></span> ميجا</small>
     </label>
     <div id="viewer" class="viewer" hidden></div>
+    <div id="place" class="place" hidden>
+      <strong>وضع المجسم على سطح الطباعة</strong>
+      <small id="tapHint" class="muted" hidden>اضغط على أي وجه في المجسم ليصبح هو الملامس للسطح، أو استخدم الأزرار.</small>
+      <div class="btns">
+        <button type="button" data-turn="x:90">اقلب للأمام 90°</button>
+        <button type="button" data-turn="y:90">اقلب للجنب 90°</button>
+        <button type="button" data-turn="z:90">لف على السطح 90°</button>
+        <button type="button" id="reset">رجوع لوضع الملف</button>
+      </div>
+      <small class="muted">الوضع الحالي: <span id="placeText"></span></small>
+      <small id="fit" class="warn" hidden>المجسم أكبر من مساحة الطباعة بهذا الوضع.</small>
+      <small class="muted">الوضع يغيّر الدعامات، فالوزن والسعر يتحسبوا من جديد بعد كل تغيير.</small>
+    </div>
     <p id="fileInfo" class="muted"></p>
     <div id="progress" class="progress" hidden><div></div><span>جاري الحساب…</span></div>
     <p id="error" class="error" hidden></p>
@@ -33,6 +54,10 @@
       <div class="tile"><small>المقاس</small><b id="dims">-</b><small>مم</small></div>
     </div>
     <div class="row">
+      <label>الخامة <select id="material"></select></label>
+      <label>اللون <select id="color"></select><input id="colorText" placeholder="مثال: أسود" hidden></label>
+    </div>
+    <div class="row">
       <label>العدد <input id="qty" type="number" min="1" value="1"></label>
       <label>المحافظة <select id="gov"></select></label>
     </div>
@@ -42,7 +67,7 @@
       <div>الشحن: <b id="ship">-</b></div>
       <div class="big">الإجمالي: <b id="total">-</b></div>
     </div>
-    <p class="muted">الخامة PLA. السعر محسوب من وزن الطباعة الفعلي بعد التقطيع.</p>
+    <p class="muted">الخامة <span id="matNote">PLA</span>. السعر محسوب من وزن الطباعة الفعلي بعد التقطيع، حسب وضع المجسم المختار.</p>
   </section>
 
   <section id="orderBox" class="card" hidden>
@@ -50,7 +75,6 @@
     <form id="order">
       <label>الاسم <input name="name" required></label>
       <label>رقم الموبايل <input name="phone" required inputmode="tel" pattern="[0-9+ ]{8,15}"></label>
-      <label>اللون المطلوب <input name="color" placeholder="مثال: أسود"></label>
       <label>ملاحظات <textarea name="notes" rows="2"></textarea></label>
       <input name="website" class="hp" tabindex="-1" autocomplete="off">
       <button type="submit">إرسال الطلب</button>
@@ -65,6 +89,6 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="app.js?v=12"></script>
+<script type="module" src="app.js?v=15"></script>
 </body>
 </html>
