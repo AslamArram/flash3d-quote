@@ -47,3 +47,15 @@ assert.equal(P('PETG', 14).sub, 56); assert.equal(P('PETG', 14).minApplied, fals
 assert.equal(P('TPU', 14).sub, 84); assert.equal(P('PETG', 5).sub, 50); assert.equal(P('TPU', 8).sub, 50);
 assert.equal(P('PLA', 14.9).sub, 50); assert.equal(P('PLA', 16.8).sub, 51);
 console.log('trial extras OK');
+
+// Both ways the minimum can apply to copies (his answer decides which is live).
+const both = (per, g, q) => orderPrice(g, 0, q, { ...CONFIG, minimumOrder: { ...CONFIG.minimumOrder, per } });
+for (const per of ['piece', 'order']) {           // one copy: same either way, tile = total
+  const r = both(per, 5.2, 1); assert.equal(r.each, 50); assert.equal(r.sub, 50); assert.ok(r.minApplied);
+  const big = both(per, 19.2, 1); assert.equal(big.each, 58); assert.equal(big.sub, 58); assert.ok(!big.minApplied);
+}
+let r = both('piece', 5.2, 3); assert.equal(r.each, 50); assert.equal(r.sub, 150);
+r = both('order', 5.2, 3); assert.equal(r.each, 16); assert.equal(r.sub, 48); assert.ok(!r.minApplied); // 15.6 g total
+r = both('order', 5.2, 2); assert.equal(r.sub, 50); assert.ok(r.minApplied);                          // 10.4 g total
+r = both('piece', 14.9, 1); assert.equal(r.each, 50); r = both('piece', 15, 2); assert.equal(r.each, 45); assert.equal(r.sub, 90);
+console.log('per-piece / per-order minimum OK');

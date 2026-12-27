@@ -133,7 +133,10 @@ function render() {
   $('each').textContent = fmt(each);
   $('dims').textContent = `${fmt(quote.dims.x)}×${fmt(quote.dims.y)}×${fmt(quote.dims.z)}`;
   $('sub').textContent = `${fmt(sub)} ${CONFIG.currency}`;
-  $('minNote').textContent = `الحد الأدنى للطلب ${CONFIG.minimumOrder.price} ${CONFIG.currency} للطلبات أقل من ${CONFIG.minimumOrder.underGrams} جرام.`;
+  const mo = CONFIG.minimumOrder;
+  $('minNote').textContent = mo.per === 'piece'
+    ? `الحد الأدنى ${mo.price} ${CONFIG.currency} لكل قطعة أقل من ${mo.underGrams} جرام.`
+    : `الحد الأدنى للطلب ${mo.price} ${CONFIG.currency} للطلبات أقل من ${mo.underGrams} جرام.`;
   $('minNote').hidden = !minApplied;
   $('ship').textContent = `${fmt(ship)} ${CONFIG.currency}`;
   $('total').textContent = `${fmt(sub + ship)} ${CONFIG.currency}`;

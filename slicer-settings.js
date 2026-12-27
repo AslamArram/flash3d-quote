@@ -87,16 +87,22 @@ export function orderText(d, cfg) {
   ].join('\n');
 }
 
-// Print price for the whole order, with the minimum-order rule.
-// gramsShown is the per-piece weight as the page shows it (1 decimal).
+// Print price with the minimum charge (Aslam, Dec 27: "minmum charge is 50 pound for any model less than 15 gm").
+// cfg.minimumOrder.per decides how it applies to several copies:
+//   'piece': every copy under 15 g pays at least 50 (tile shows 50, total = 50 x copies).
+//   'order': the whole order pays at least 50 when its total weight is under 15 g.
+// Weights compared are the ones the page shows (per piece, 1 decimal). The minimum never lowers a price.
 export function orderPrice(grams, hours, qty, cfg) {
   const gramsShown = +grams.toFixed(1);
-  const each = priceFor(grams, hours, 1, cfg);
-  let sub = priceFor(grams, hours, qty, cfg);
-  const m = cfg.minimumOrder;
+  const m = cfg.minimumOrder || {};
+  const normalEach = priceFor(grams, hours, 1, cfg);
+  let each = normalEach, sub = priceFor(grams, hours, qty, cfg), minApplied = false;
   const totalGrams = Math.round(gramsShown * qty * 10) / 10;
-  // A minimum: it can raise the price of a small order, never lower it.
-  const minApplied = !!(m && m.price && totalGrams < m.underGrams && sub < m.price);
-  if (minApplied) sub = m.price;
+  if (m.price && (m.per || 'order') === 'piece') {
+    if (gramsShown < m.underGrams && normalEach < m.price) { each = m.price; sub = m.price * qty; minApplied = true; }
+  } else if (m.price && totalGrams < m.underGrams && sub < m.price) {
+    sub = m.price; minApplied = true;
+    if (qty === 1) each = m.price;
+  }
   return { each, sub, minApplied, totalGrams };
 }
