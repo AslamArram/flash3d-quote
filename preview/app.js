@@ -127,6 +127,7 @@ function render() {
   quote.grams = gramsFromUsage(quote.mm3, m.densityGPerCm3) * (CONFIG.gramsCorrection ?? 1);
   const { each, sub, minApplied } = orderPrice(quote.grams, quote.hours, qty, { ...CONFIG, pricePerGram: m.pricePerGram });
   Object.assign(quote, { qty, each, sub, ship, total: sub + ship, gov: $('gov').value, material });
+  $('matNote').textContent = material;
   $('grams').textContent = quote.grams.toFixed(1);
   $('each').textContent = fmt(each);
   $('dims').textContent = `${fmt(quote.dims.x)}×${fmt(quote.dims.y)}×${fmt(quote.dims.z)}`;
