@@ -59,3 +59,12 @@ r = both('order', 5.2, 3); assert.equal(r.each, 16); assert.equal(r.sub, 48); as
 r = both('order', 5.2, 2); assert.equal(r.sub, 50); assert.ok(r.minApplied);                          // 10.4 g total
 r = both('piece', 14.9, 1); assert.equal(r.each, 50); r = both('piece', 15, 2); assert.equal(r.each, 45); assert.equal(r.sub, 90);
 console.log('per-piece / per-order minimum OK');
+
+// Split by print time: cutoff unset acts as whole-order; set, slow models pay per copy.
+const sp = (cut, g, hrs, q) => orderPrice(g, hrs, q, { ...CONFIG, minimumOrder: { ...CONFIG.minimumOrder, per: 'split', minutesPerGramCutoff: cut } });
+r = sp(null, 3.1, 41.4 / 60, 3); assert.equal(r.sub, 50);           // 9.3 g total, whole-order
+r = sp(8, 3.1, 41.4 / 60, 3); assert.equal(r.sub, 150); assert.equal(r.each, 50); // 13.2 min/g >= 8: per copy
+r = sp(8, 5.3, 15.7 / 60, 3); assert.equal(r.sub, 48);             // 3.0 min/g: quick, 15.9 g total, no minimum
+r = sp(8, 5.3, 15.7 / 60, 2); assert.equal(r.sub, 50);             // 10.6 g total, once per order
+r = sp(8, 5.3, 15.7 / 60, 1); assert.equal(r.each, 50); assert.equal(r.sub, 50);
+console.log('split by print time OK');

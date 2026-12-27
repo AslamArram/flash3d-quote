@@ -98,7 +98,14 @@ export function orderPrice(grams, hours, qty, cfg) {
   const normalEach = priceFor(grams, hours, 1, cfg);
   let each = normalEach, sub = priceFor(grams, hours, qty, cfg), minApplied = false;
   const totalGrams = Math.round(gramsShown * qty * 10) / 10;
-  if (m.price && (m.per || 'order') === 'piece') {
+  // 'split' (Aslam's pick, Dec 27): slow, detailed models (print minutes per gram at or above
+  // m.minutesPerGramCutoff) pay the minimum per copy; quick ones once per order. Cutoff unset = 'order'.
+  let per = m.per || 'order';
+  if (per === 'split') {
+    const mpg = grams > 0 ? (hours * 60) / grams : 0;
+    per = m.minutesPerGramCutoff > 0 && mpg >= m.minutesPerGramCutoff ? 'piece' : 'order';
+  }
+  if (m.price && per === 'piece') {
     if (gramsShown < m.underGrams && normalEach < m.price) { each = m.price; sub = m.price * qty; minApplied = true; }
   } else if (m.price && totalGrams < m.underGrams && sub < m.price) {
     sub = m.price; minApplied = true;

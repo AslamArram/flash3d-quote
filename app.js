@@ -140,7 +140,8 @@ function render() {
   $('dims').textContent = `${fmt(quote.dims.x)}×${fmt(quote.dims.y)}×${fmt(quote.dims.z)}`;
   $('sub').textContent = `${fmt(sub)} ${CONFIG.currency}`;
   const mo = CONFIG.minimumOrder;
-  $('minNote').textContent = mo.per === 'piece'
+  const perPiece = mo.per === 'piece' || (mo.per === 'split' && minApplied && qty > 1 && sub === mo.price * qty);
+  $('minNote').textContent = perPiece
     ? `الحد الأدنى ${mo.price} ${CONFIG.currency} لكل قطعة أقل من ${mo.underGrams} جرام.`
     : `الحد الأدنى للطلب ${mo.price} ${CONFIG.currency} للطلبات أقل من ${mo.underGrams} جرام.`;
   $('minNote').hidden = !minApplied;
