@@ -60,3 +60,27 @@ export function priceFor(grams, hours, qty, cfg) {
   const each = Math.max(cfg.minimumPrice || 0, grams * cfg.pricePerGram + hours * (cfg.pricePerHour || 0));
   return Math.ceil(each) * qty;
 }
+
+// WhatsApp order text. With the no-shipping option the total says "بدون شحن"
+// and the customer is asked to write their governorate (Aslam's pick, Dec 27).
+export function orderText(d, cfg) {
+  const noShip = d.governorate === cfg.noShippingOption;
+  const totalLine = noShip
+    ? `الإجمالي: ${d.total} ${cfg.currency} (بدون شحن)`
+    : `الإجمالي: ${d.total} ${cfg.currency} (شامل شحن ${d.shipping})`;
+  const govLine = noShip ? 'المحافظة: (اكتب محافظتك هنا)' : `المحافظة: ${d.governorate}`;
+  return [
+    'طلب طباعة من Flash3D',
+    `الملف: ${d.fileName}`,
+    `الوزن: ${d.grams} جرام`,
+    `العدد: ${d.qty}`,
+    `اللون: ${d.color || '-'}`,
+    totalLine,
+    `الاسم: ${d.name}`,
+    `الموبايل: ${d.phone}`,
+    govLine,
+    ...(d.notes ? [`ملاحظات: ${d.notes}`] : []),
+    '',
+    'سأرسل ملف المجسم في هذه المحادثة.',
+  ].join('\n');
+}

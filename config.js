@@ -17,7 +17,11 @@ export const CONFIG = {
   gramsCorrection: 1 / 1.15,
 
   // Shipping (store settings, Dec 20): Cairo 90, everywhere else 135.
-  shipping: { 'القاهرة': 90, 'محافظة أخرى': 135 },
+  // "بدون شحن" (Aslam's yes, Dec 27): 0, first in the menu and selected by default.
+  // The menu follows this order.
+  shipping: { 'بدون شحن': 0, 'القاهرة': 90, 'محافظة أخرى': 135 },
+  // The option above that means no shipping: the WhatsApp text says so and asks for the governorate.
+  noShippingOption: 'بدون شحن',
 
   // Where quotes are sent (Apps Script web app URL). Empty = not wired yet.
   quoteEndpoint: '',

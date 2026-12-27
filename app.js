@@ -3,8 +3,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
-import { CONFIG } from './config.js';
-import { buildOverrides, gramsFromUsage, priceFor } from './slicer-settings.js';
+import { CONFIG } from './config.js?v=11';
+import { buildOverrides, gramsFromUsage, priceFor, orderText } from './slicer-settings.js?v=11';
 
 const CURA_URL = 'https://cdn.jsdelivr.net/npm/@toybox-labs/cura-wasm@1.5.4/dist/es.js';
 const $ = (id) => document.getElementById(id);
@@ -152,7 +152,7 @@ $('order').addEventListener('submit', async (e) => {
     }
     lastSend = Date.now();
     if (CONFIG.whatsappNumber) {
-      const msg = `طلب طباعة من Flash3D\nالملف: ${data.fileName}\nالوزن: ${data.grams} جرام\nالعدد: ${data.qty}\nاللون: ${data.color || '-'}\nالإجمالي: ${data.total} ج.م (شامل شحن ${data.shipping})\nالاسم: ${data.name}\nالموبايل: ${data.phone}\nالمحافظة: ${data.governorate}${data.notes ? `\nملاحظات: ${data.notes}` : ''}\n\nسأرسل ملف المجسم في هذه المحادثة.`;
+      const msg = orderText(data, CONFIG);
       const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
       $('sent').innerHTML = 'اضغط إرسال في واتساب، ثم أرسل ملف المجسم في نفس المحادثة. <a id="waLink" target="_blank" rel="noopener">افتح واتساب</a>';
       $('waLink').href = url;

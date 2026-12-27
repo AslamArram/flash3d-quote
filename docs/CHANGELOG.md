@@ -1,4 +1,9 @@
 # Changelog
+## 2026-12-27
+- Added "بدون شحن" (0 ج.م) to the governorate menu, first and selected by default (Aslam's yes). القاهرة 90 and محافظة أخرى 135 unchanged.
+- WhatsApp order text: with "بدون شحن" the total says "(بدون شحن)" and the customer is asked to write their governorate. Text built by orderText() in slicer-settings.js, tested in tests/order-text.test.mjs.
+- Cache bump to v=11, and config.js / slicer-settings.js imports now carry ?v=11 so returning visitors get the new files.
+
 ## 2026-12-23
 - First version: upload, 3D preview, in-browser slicing, price at 3 EGP per gram, shipping Cairo 90 / other 135, order form (endpoint and WhatsApp not wired yet). Slicer settings are placeholders.
 - Quoting keeps working when the browser has no 3D preview (WebGL). `?debug` shows error details.

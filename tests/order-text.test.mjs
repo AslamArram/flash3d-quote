@@ -1,0 +1,25 @@
+// node tests/order-text.test.mjs : checks the shipping menu order and WhatsApp text for each option.
+import assert from 'node:assert/strict';
+import { CONFIG } from '../config.js';
+import { orderText, priceFor } from '../slicer-settings.js';
+
+const names = Object.keys(CONFIG.shipping);
+assert.deepEqual(names, ['بدون شحن', 'القاهرة', 'محافظة أخرى']);
+assert.deepEqual(Object.values(CONFIG.shipping), [0, 90, 135]);
+assert.equal(CONFIG.noShippingOption, names[0]);
+
+const sub = priceFor(3.4, 0, 1, CONFIG); // 3.4 g -> 11
+for (const gov of names) {
+  const ship = CONFIG.shipping[gov];
+  const d = { fileName: 'cube20.stl', grams: 3.4, qty: 1, color: '', total: sub + ship, shipping: ship,
+    name: 'تجربة', phone: '01000000000', governorate: gov, notes: '' };
+  const t = orderText(d, CONFIG);
+  console.log(`--- ${gov}: total ${sub + ship}\n${t}\n`);
+  if (gov === CONFIG.noShippingOption) {
+    assert.match(t, /\(بدون شحن\)/); assert.doesNotMatch(t, /شامل شحن/);
+    assert.match(t, /المحافظة: \(اكتب محافظتك هنا\)/);
+  } else {
+    assert.match(t, new RegExp(`شامل شحن ${ship}\\)`)); assert.match(t, new RegExp(`المحافظة: ${gov}`));
+  }
+}
+console.log('order text OK');
