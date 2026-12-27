@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flash3D | عرض سعر فوري للطباعة ثلاثية الأبعاد</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../style.css?v=13">
+<style>
+.place{display:grid;gap:8px;margin-top:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{flex:1 1 30%;padding:10px 6px;font-size:14px;background:#111;color:var(--y);border:1px solid var(--y)}
+.warn{color:#ffb84d}
+.stale{opacity:.45}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">FLASH<span>3D</span></div>
+  <div class="sub">ارفع ملف المجسم واعرف الوزن والسعر فورًا</div>
+</header>
+<div class="banner">نسخة تجريبية لاختيار وضع المجسم على السطح. ليست الصفحة المنشورة للعملاء.</div>
+
+<main>
+  <section class="card">
+    <label id="drop" class="drop" for="file">
+      <input id="file" type="file" accept=".stl,.obj,.3mf" hidden>
+      <strong>اسحب الملف هنا أو اضغط للاختيار</strong>
+      <small>STL أو OBJ أو 3MF، حتى <span id="maxMB"></span> ميجا</small>
+    </label>
+    <div id="viewer" class="viewer" hidden></div>
+    <div id="place" class="place" hidden>
+      <strong>وضع المجسم على سطح الطباعة</strong>
+      <small id="tapHint" class="muted" hidden>اضغط على أي وجه في المجسم ليصبح هو الملامس للسطح، أو استخدم الأزرار.</small>
+      <div class="btns">
+        <button type="button" data-turn="x:90">اقلب للأمام 90°</button>
+        <button type="button" data-turn="y:90">اقلب للجنب 90°</button>
+        <button type="button" data-turn="z:90">لف على السطح 90°</button>
+        <button type="button" id="reset">رجوع لوضع الملف</button>
+      </div>
+      <small class="muted">الوضع الحالي: <span id="placeText"></span></small>
+      <small id="fit" class="warn" hidden>المجسم أكبر من مساحة الطباعة بهذا الوضع.</small>
+      <small class="muted">الوضع يغيّر الدعامات، فالوزن والسعر يتحسبوا من جديد بعد كل تغيير.</small>
+    </div>
+    <p id="fileInfo" class="muted"></p>
+    <div id="progress" class="progress" hidden><div></div><span>جاري الحساب…</span></div>
+    <p id="error" class="error" hidden></p>
+  </section>
+
+  <section id="result" class="card" hidden>
+    <div class="tiles">
+      <div class="tile"><small>الوزن التقريبي</small><b id="grams">-</b><small>جرام</small></div>
+      <div class="tile"><small>سعر القطعة</small><b id="each">-</b><small class="cur"></small></div>
+      <div class="tile"><small>المقاس</small><b id="dims">-</b><small>مم</small></div>
+    </div>
+    <div class="row">
+      <label>العدد <input id="qty" type="number" min="1" value="1"></label>
+      <label>المحافظة <select id="gov"></select></label>
+    </div>
+    <div class="total">
+      <div>المنتج: <b id="sub">-</b></div>
+      <div id="minNote" class="muted" hidden>الحد الأدنى للطلب 50 ج.م للطلبات أقل من 15 جرام.</div>
+      <div>الشحن: <b id="ship">-</b></div>
+      <div class="big">الإجمالي: <b id="total">-</b></div>
+    </div>
+    <p class="muted">الخامة PLA. السعر محسوب من وزن الطباعة الفعلي بعد التقطيع.</p>
+  </section>
+
+  <section id="orderBox" class="card" hidden>
+    <h2>اطلب الطباعة</h2>
+    <form id="order">
+      <label>الاسم <input name="name" required></label>
+      <label>رقم الموبايل <input name="phone" required inputmode="tel" pattern="[0-9+ ]{8,15}"></label>
+      <label>اللون المطلوب <input name="color" placeholder="مثال: أسود"></label>
+      <label>ملاحظات <textarea name="notes" rows="2"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off">
+      <button type="submit">إرسال الطلب</button>
+    </form>
+    <p id="sent" class="ok" hidden></p>
+  </section>
+</main>
+<footer class="muted">Flash3D • القاهرة</footer>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>

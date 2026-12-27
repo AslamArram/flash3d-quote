@@ -73,6 +73,7 @@ export function orderText(d, cfg) {
     'طلب طباعة من Flash3D',
     `الملف: ${d.fileName}`,
     `الوزن: ${d.grams} جرام`,
+    ...(d.placement ? [d.placement] : []),
     `العدد: ${d.qty}`,
     `اللون: ${d.color || '-'}`,
     totalLine,

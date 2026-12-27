@@ -1,5 +1,6 @@
 # Changelog
 ## 2026-12-27
+- Trial page /preview/ (not live, not linked): model shown on a 420 x 420 mm plate (Elegoo Neptune 4 Max, Aslam's answer); customer turns it with buttons (90° around X, Y, Z, reset) or taps a face to put it down. Weight and price are worked out again from the chosen position; the order button waits until that finishes. WhatsApp text gets a line with the turns (fixed X, then Y, then Z). Live page unchanged. Tests: tests/placement.test.mjs (T shape 13.8 g as drawn, 5.6 g flipped).
 - Minimum order (Aslam's rule and pick "Only under 15 g"): when the whole order weighs under 15 g (shown per-piece weight x quantity), the print price is 50 ج.م; from 15 g the normal 3 per gram applies (15 g = 45). Shipping on top. A short note shows under the price when it applies; WhatsApp total uses the same number. Cache bump to v=12.
 - Added "بدون شحن" (0 ج.م) to the governorate menu, first and selected by default (Aslam's yes). القاهرة 90 and محافظة أخرى 135 unchanged.
 - WhatsApp order text: with "بدون شحن" the total says "(بدون شحن)" and the customer is asked to write their governorate. Text built by orderText() in slicer-settings.js, tested in tests/order-text.test.mjs.

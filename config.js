@@ -61,7 +61,8 @@ export const CONFIG = {
     supportThresholdDeg: 35,
     adhesion: 'skirt',
     skirtLoops: 2,
-    // Printer build volume in mm (used to warn when a model is too big). 0 = not set.
-    bed: { x: 0, y: 0, z: 0 },
+    // Printer build volume in mm (used to draw the plate and warn when a model is too big). 0 = not set.
+    // Aslam (Dec 27): "size on elegoo neptune 4 max" = 420 x 420 x 480 per Elegoo's product page.
+    bed: { x: 420, y: 420, z: 480 },
   },
 };
