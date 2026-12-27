@@ -4,10 +4,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
-import { CONFIG } from './config.js?v=17';
-import { buildOverrides, gramsFromUsage, orderPrice, orderText } from './slicer-settings.js?v=17';
-import { mergedPositions, orient, toBinarySTL, turn, faceDown, placementText } from './placement.js?v=17';
-import { read3mf } from './threemf.js?v=17';
+import { CONFIG } from './config.js?v=18';
+import { buildOverrides, gramsFromUsage, orderPrice, orderText } from './slicer-settings.js?v=18';
+import { mergedPositions, orient, toBinarySTL, turn, faceDown, placementText } from './placement.js?v=18';
+import { read3mf } from './threemf.js?v=18';
 
 const CURA_URL = 'https://cdn.jsdelivr.net/npm/@toybox-labs/cura-wasm@1.5.4/dist/es.js';
 const $ = (id) => document.getElementById(id);
@@ -132,7 +132,7 @@ function render() {
   const ship = CONFIG.shipping[$('gov').value] ?? 0;
   const material = $('material').value, m = MATS[material];
   quote.grams = gramsFromUsage(quote.mm3, m.densityGPerCm3) * (CONFIG.gramsCorrection ?? 1);
-  const { each, sub, minApplied } = orderPrice(quote.grams, quote.hours, qty, { ...CONFIG, pricePerGram: m.pricePerGram });
+  const { each, sub, minApplied, per } = orderPrice(quote.grams, quote.hours, qty, { ...CONFIG, pricePerGram: m.pricePerGram });
   Object.assign(quote, { qty, each, sub, ship, total: sub + ship, gov: $('gov').value, material });
   $('matNote').textContent = material;
   $('grams').textContent = quote.grams.toFixed(1);
@@ -140,9 +140,8 @@ function render() {
   $('dims').textContent = `${fmt(quote.dims.x)}×${fmt(quote.dims.y)}×${fmt(quote.dims.z)}`;
   $('sub').textContent = `${fmt(sub)} ${CONFIG.currency}`;
   const mo = CONFIG.minimumOrder;
-  const perPiece = mo.per === 'piece' || (mo.per === 'split' && minApplied && qty > 1 && sub === mo.price * qty);
-  $('minNote').textContent = perPiece
-    ? `الحد الأدنى ${mo.price} ${CONFIG.currency} لكل قطعة أقل من ${mo.underGrams} جرام.`
+  $('minNote').textContent = per === 'piece'
+    ? `المجسمات الصغيرة الدقيقة (أقل من ${mo.underGrams} جرام): الحد الأدنى ${mo.price} ${CONFIG.currency} لكل قطعة.`
     : `الحد الأدنى للطلب ${mo.price} ${CONFIG.currency} للطلبات أقل من ${mo.underGrams} جرام.`;
   $('minNote').hidden = !minApplied;
   $('ship').textContent = `${fmt(ship)} ${CONFIG.currency}`;

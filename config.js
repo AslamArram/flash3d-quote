@@ -11,9 +11,9 @@ export const CONFIG = {
   // From 15 g up the normal 3 EGP per gram applies (his pick "Only under 15 g": 15 g = 45). Shipping on top.
   // The weight compared is the one shown on the page (per piece, 1 decimal) times the quantity.
   // per: 'piece', 'order' or 'split'. Aslam picked 'split' (Dec 27): detailed (slow) models pay 50 per copy,
-  // quick ones 50 once per order. minutesPerGramCutoff is his number, not set yet; unset acts as 'order'.
-  // Page's print times use the slicer's built-in speeds, not his Orca speeds.
-  minimumOrder: { price: 50, underGrams: 15, per: 'split', minutesPerGramCutoff: null },
+  // quick ones 50 once per order. Cut-off 3.5 min per gram (his "Yes, detailed" for Little Green Belt, 3.9 on
+  // the page; plain cubes about 3.0). Times are the page's own (slicer built-in speeds), not his Orca times.
+  minimumOrder: { price: 50, underGrams: 15, per: 'split', minutesPerGramCutoff: 3.5 },
   currency: 'ج.م',
 
   // Materials for the trial page (Aslam, Dec 27: "Select main Material : PLA , PETG and TPU,

@@ -68,3 +68,11 @@ r = sp(8, 5.3, 15.7 / 60, 3); assert.equal(r.sub, 48);             // 3.0 min/g:
 r = sp(8, 5.3, 15.7 / 60, 2); assert.equal(r.sub, 50);             // 10.6 g total, once per order
 r = sp(8, 5.3, 15.7 / 60, 1); assert.equal(r.each, 50); assert.equal(r.sub, 50);
 console.log('split by print time OK');
+
+// Live config (cut-off 3.5 min/g): Little Green Belt 11.6 g in 45 min (3.9 min/g) is detailed, 20 mm cube 3.4 g in 10.5 min is not.
+assert.equal(CONFIG.minimumOrder.minutesPerGramCutoff, 3.5);
+r = orderPrice(11.6, 45 / 60, 3, CONFIG); assert.equal(r.sub, 150); assert.equal(r.each, 50); assert.equal(r.per, 'piece');
+r = orderPrice(11.6, 45 / 60, 1, CONFIG); assert.equal(r.sub, 50);
+r = orderPrice(3.4, 10.5 / 60, 3, CONFIG); assert.equal(r.sub, 50); assert.equal(r.each, 11); assert.equal(r.per, 'order');
+r = orderPrice(3.4, 10.5 / 60, 1, CONFIG); assert.equal(r.each, 50); assert.equal(r.sub, 50);
+console.log('live cut-off OK');

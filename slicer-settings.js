@@ -111,5 +111,5 @@ export function orderPrice(grams, hours, qty, cfg) {
     sub = m.price; minApplied = true;
     if (qty === 1) each = m.price;
   }
-  return { each, sub, minApplied, totalGrams };
+  return { each, sub, minApplied, totalGrams, per };
 }
