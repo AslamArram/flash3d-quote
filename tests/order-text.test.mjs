@@ -35,3 +35,10 @@ for (const [g, q, want, minW] of cases) {
   assert.equal(r.sub, want, `${g} g x${q}`); assert.equal(r.minApplied, minW, `${g} g x${q} min`);
 }
 console.log('minimum order OK');
+
+// Trial page extras: material and placement lines appear only when given.
+const extra = orderText({ fileName: 'a.stl', grams: 5, qty: 1, color: 'أسود', total: 50, shipping: 0, name: 'x', phone: '0',
+  governorate: CONFIG.noShippingOption, notes: '', material: 'PLA', placement: 'وضع المجسم: كما في الملف بدون تدوير' }, CONFIG);
+assert.match(extra, /الخامة: PLA\nاللون: أسود/); assert.match(extra, /الوزن: 5 جرام\nوضع المجسم/);
+assert.equal(CONFIG.materials.PLA.pricePerGram, 3);
+console.log('trial extras OK');

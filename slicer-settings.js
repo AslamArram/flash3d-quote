@@ -75,6 +75,7 @@ export function orderText(d, cfg) {
     `الوزن: ${d.grams} جرام`,
     ...(d.placement ? [d.placement] : []),
     `العدد: ${d.qty}`,
+    ...(d.material ? [`الخامة: ${d.material}`] : []),
     `اللون: ${d.color || '-'}`,
     totalLine,
     `الاسم: ${d.name}`,

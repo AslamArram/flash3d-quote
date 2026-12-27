@@ -23,6 +23,22 @@ document.querySelectorAll('.cur').forEach((e) => (e.textContent = CONFIG.currenc
 $('maxMB').textContent = CONFIG.maxFileMB;
 for (const [name, fee] of Object.entries(CONFIG.shipping)) $('gov').append(new Option(`${name} (${fee} ${CONFIG.currency})`, name));
 
+// ---------- material and colour ----------
+const MATS = CONFIG.materials || { PLA: { pricePerGram: CONFIG.pricePerGram, densityGPerCm3: CONFIG.densityGPerCm3, colors: [] } };
+const priced = (m) => m.pricePerGram > 0 && m.densityGPerCm3 > 0;
+for (const [name, m] of Object.entries(MATS)) {
+  const o = new Option(priced(m) ? name : `${name} (السعر قريبًا)`, name); o.disabled = !priced(m); $('material').append(o);
+}
+function fillColors() {
+  const m = MATS[$('material').value]; $('color').innerHTML = '';
+  for (const c of m.colors || []) $('color').append(new Option(c, c));
+  const none = !(m.colors && m.colors.length);
+  $('color').hidden = none; $('colorText').hidden = !none;
+}
+fillColors();
+$('material').addEventListener('change', () => { fillColors(); quote && render(); });
+const chosenColor = () => ($('color').hidden ? $('colorText').value.trim() : $('color').value);
+
 function showError(msg, err) { $('error').textContent = msg + (DEBUG && err ? ` [${err.name}: ${err.message}]` : ''); $('error').hidden = !msg; }
 
 // ---------- file input ----------
@@ -88,9 +104,8 @@ function reprice(o) {
       let meta;
       try { ({ metadata: meta } = await slicer.slice(toBinarySTL(o.pos), 'stl')); } finally { slicer.destroy(); }
       if (my !== token) return; // the customer moved it again meanwhile
-      const grams = gramsFromUsage(meta.filamentUsage, CONFIG.densityGPerCm3) * (CONFIG.gramsCorrection ?? 1);
-      if (!(grams > 0)) throw new Error('zero volume');
-      quote = { fileName: model.fileName, grams, hours: meta.printTime / 3600, dims: o.size, placement: placementText(q) };
+      if (!(meta.filamentUsage > 0)) throw new Error('zero volume');
+      quote = { fileName: model.fileName, mm3: meta.filamentUsage, hours: meta.printTime / 3600, dims: o.size, placement: placementText(q) };
       render();
     } catch (e) {
       if (my !== token) return;
@@ -104,8 +119,10 @@ function render() {
   if (!quote) return;
   const qty = Math.max(1, parseInt($('qty').value, 10) || 1);
   const ship = CONFIG.shipping[$('gov').value] ?? 0;
-  const { each, sub, minApplied } = orderPrice(quote.grams, quote.hours, qty, CONFIG);
-  Object.assign(quote, { qty, each, sub, ship, total: sub + ship, gov: $('gov').value });
+  const material = $('material').value, m = MATS[material];
+  quote.grams = gramsFromUsage(quote.mm3, m.densityGPerCm3) * (CONFIG.gramsCorrection ?? 1);
+  const { each, sub, minApplied } = orderPrice(quote.grams, quote.hours, qty, { ...CONFIG, pricePerGram: m.pricePerGram });
+  Object.assign(quote, { qty, each, sub, ship, total: sub + ship, gov: $('gov').value, material });
   $('grams').textContent = quote.grams.toFixed(1);
   $('each').textContent = fmt(each);
   $('dims').textContent = `${fmt(quote.dims.x)}×${fmt(quote.dims.y)}×${fmt(quote.dims.z)}`;
@@ -187,7 +204,7 @@ $('order').addEventListener('submit', async (e) => {
   if (f.get('website')) return;
   if (Date.now() - lastSend < 30000) return showError('تم إرسال طلب منذ لحظات. انتظر قليلًا.');
   const data = {
-    name: f.get('name').trim(), phone: f.get('phone').trim(), color: f.get('color').trim(), notes: f.get('notes').trim(),
+    name: f.get('name').trim(), phone: f.get('phone').trim(), color: chosenColor(), notes: f.get('notes').trim(), material: quote.material,
     fileName: quote.fileName, grams: +quote.grams.toFixed(1), qty: quote.qty, total: quote.total,
     shipping: quote.ship, governorate: quote.gov, placement: quote.placement,
   };

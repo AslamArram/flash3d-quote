@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../style.css?v=13">
 <style>
+[hidden]{display:none!important}
 .place{display:grid;gap:8px;margin-top:12px}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .btns button{flex:1 1 30%;padding:10px 6px;font-size:14px;background:#111;color:var(--y);border:1px solid var(--y)}
@@ -54,6 +55,10 @@
       <div class="tile"><small>المقاس</small><b id="dims">-</b><small>مم</small></div>
     </div>
     <div class="row">
+      <label>الخامة <select id="material"></select></label>
+      <label>اللون <select id="color"></select><input id="colorText" placeholder="مثال: أسود" hidden></label>
+    </div>
+    <div class="row">
       <label>العدد <input id="qty" type="number" min="1" value="1"></label>
       <label>المحافظة <select id="gov"></select></label>
     </div>
@@ -71,7 +76,6 @@
     <form id="order">
       <label>الاسم <input name="name" required></label>
       <label>رقم الموبايل <input name="phone" required inputmode="tel" pattern="[0-9+ ]{8,15}"></label>
-      <label>اللون المطلوب <input name="color" placeholder="مثال: أسود"></label>
       <label>ملاحظات <textarea name="notes" rows="2"></textarea></label>
       <input name="website" class="hp" tabindex="-1" autocomplete="off">
       <button type="submit">إرسال الطلب</button>

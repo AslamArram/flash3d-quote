@@ -13,6 +13,16 @@ export const CONFIG = {
   minimumOrder: { price: 50, underGrams: 15 },
   currency: 'ج.م',
 
+  // Materials for the trial page (Aslam, Dec 27: "Select main Material : PLA , PETG and TPU,
+  // then the color of each we use"). Only PLA is priced so far (his 3 EGP per gram).
+  // A material with pricePerGram or density null shows as "price coming soon" and can't be picked.
+  // colors: the names he picks to show; empty = the customer types the colour.
+  materials: {
+    PLA:  { pricePerGram: 3,    densityGPerCm3: 1.24, colors: [] },
+    PETG: { pricePerGram: null, densityGPerCm3: null, colors: [] },
+    TPU:  { pricePerGram: null, densityGPerCm3: null, colors: [] },
+  },
+
   // PLA density used to turn sliced volume (mm3) into grams.
   densityGPerCm3: 1.24,
 
