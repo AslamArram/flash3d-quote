@@ -4,9 +4,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
-import { CONFIG } from './config.js?v=15';
-import { buildOverrides, gramsFromUsage, orderPrice, orderText } from './slicer-settings.js?v=15';
-import { mergedPositions, orient, toBinarySTL, turn, faceDown, placementText } from './placement.js?v=15';
+import { CONFIG } from './config.js?v=16';
+import { buildOverrides, gramsFromUsage, orderPrice, orderText } from './slicer-settings.js?v=16';
+import { mergedPositions, orient, toBinarySTL, turn, faceDown, placementText } from './placement.js?v=16';
 
 const CURA_URL = 'https://cdn.jsdelivr.net/npm/@toybox-labs/cura-wasm@1.5.4/dist/es.js';
 const $ = (id) => document.getElementById(id);

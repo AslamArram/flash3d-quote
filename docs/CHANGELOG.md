@@ -1,5 +1,6 @@
 # Changelog
 ## 2026-12-27
+- Minimum charge (Aslam: "minmum charge is 50 pound for any model less than 15 gm"): one copy of a model under 15 g now shows 50 in the piece tile too, not only the total. Several copies keep the whole-order rule until his print-time split is ready (setting minimumOrder.per). Cache v=16.
 - Live (Aslam's "Put it live", 10:01 PM): plate turning, material menu (PLA 3 / PETG 4 / TPU 6) and colour menu replace the old page. Old page kept at /classic/ (noindex) and in commit 1822a26; to roll back, copy classic/index.html and classic/app.js back to the root and fix their ../ paths. Cache v=15.
 - 50 EGP minimum now only raises a price, never lowers it (matters for PETG/TPU; PLA prices unchanged).
 - Trial page: material menu PLA 3 / PETG 4 / TPU 6 EGP per gram (Aslam's prices), colour menu per material in Arabic, WhatsApp gets his English colour name plus the Arabic one and the material. Densities: PETG 1.27 (Prusament datasheet), TPU 1.20 (Bambu TPU 95A datasheet). Colour list is a draft he hasn't confirmed.
