@@ -23,3 +23,15 @@ for (const gov of names) {
   }
 }
 console.log('order text OK');
+
+// Minimum order (Dec 27): under 15 g (shown weight x qty) -> 50; from 15 g -> 3 per gram.
+import { orderPrice } from '../slicer-settings.js';
+const cases = [
+  [3.4, 1, 50, true], [14.94, 1, 50, true], [14.96, 1, 45, false], [15, 1, 45, false],
+  [16, 1, 48, false], [7.4, 2, 50, true], [7.5, 2, 46, false], [5, 3, 45, false],
+];
+for (const [g, q, want, minW] of cases) {
+  const r = orderPrice(g, 0, q, CONFIG);
+  assert.equal(r.sub, want, `${g} g x${q}`); assert.equal(r.minApplied, minW, `${g} g x${q} min`);
+}
+console.log('minimum order OK');

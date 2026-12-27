@@ -84,3 +84,16 @@ export function orderText(d, cfg) {
     'سأرسل ملف المجسم في هذه المحادثة.',
   ].join('\n');
 }
+
+// Print price for the whole order, with the minimum-order rule.
+// gramsShown is the per-piece weight as the page shows it (1 decimal).
+export function orderPrice(grams, hours, qty, cfg) {
+  const gramsShown = +grams.toFixed(1);
+  const each = priceFor(grams, hours, 1, cfg);
+  let sub = priceFor(grams, hours, qty, cfg);
+  const m = cfg.minimumOrder;
+  const totalGrams = Math.round(gramsShown * qty * 10) / 10;
+  const minApplied = !!(m && m.price && totalGrams < m.underGrams);
+  if (minApplied) sub = m.price;
+  return { each, sub, minApplied, totalGrams };
+}

@@ -3,8 +3,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
-import { CONFIG } from './config.js?v=11';
-import { buildOverrides, gramsFromUsage, priceFor, orderText } from './slicer-settings.js?v=11';
+import { CONFIG } from './config.js?v=12';
+import { buildOverrides, gramsFromUsage, orderPrice, orderText } from './slicer-settings.js?v=12';
 
 const CURA_URL = 'https://cdn.jsdelivr.net/npm/@toybox-labs/cura-wasm@1.5.4/dist/es.js';
 const $ = (id) => document.getElementById(id);
@@ -118,13 +118,14 @@ function setProgress(p) { $('progress').firstElementChild.style.width = `${Math.
 function render() {
   const qty = Math.max(1, parseInt($('qty').value, 10) || 1);
   const ship = CONFIG.shipping[$('gov').value] ?? 0;
-  const each = priceFor(quote.grams, quote.hours, 1, CONFIG);
-  const sub = priceFor(quote.grams, quote.hours, qty, CONFIG);
+  const { each, sub, minApplied } = orderPrice(quote.grams, quote.hours, qty, CONFIG);
   Object.assign(quote, { qty, each, sub, ship, total: sub + ship, gov: $('gov').value });
   $('grams').textContent = quote.grams.toFixed(1);
   $('each').textContent = fmt(each);
   $('dims').textContent = `${fmt(quote.dims.x)}×${fmt(quote.dims.y)}×${fmt(quote.dims.z)}`;
   $('sub').textContent = `${fmt(sub)} ${CONFIG.currency}`;
+  $('minNote').textContent = `الحد الأدنى للطلب ${CONFIG.minimumOrder.price} ${CONFIG.currency} للطلبات أقل من ${CONFIG.minimumOrder.underGrams} جرام.`;
+  $('minNote').hidden = !minApplied;
   $('ship').textContent = `${fmt(ship)} ${CONFIG.currency}`;
   $('total').textContent = `${fmt(sub + ship)} ${CONFIG.currency}`;
   $('result').hidden = false; $('orderBox').hidden = false;

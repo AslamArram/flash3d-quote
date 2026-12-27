@@ -7,6 +7,10 @@ export const CONFIG = {
   pricePerGram: 3,
   pricePerHour: 0,
   minimumPrice: 0,
+  // Minimum order (Aslam, Dec 27): when the whole order weighs under 15 g, the print price is 50.
+  // From 15 g up the normal 3 EGP per gram applies (his pick "Only under 15 g": 15 g = 45). Shipping on top.
+  // The weight compared is the one shown on the page (per piece, 1 decimal) times the quantity.
+  minimumOrder: { price: 50, underGrams: 15 },
   currency: 'ج.م',
 
   // PLA density used to turn sliced volume (mm3) into grams.

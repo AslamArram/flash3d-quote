@@ -1,5 +1,6 @@
 # Changelog
 ## 2026-12-27
+- Minimum order (Aslam's rule and pick "Only under 15 g"): when the whole order weighs under 15 g (shown per-piece weight x quantity), the print price is 50 ج.م; from 15 g the normal 3 per gram applies (15 g = 45). Shipping on top. A short note shows under the price when it applies; WhatsApp total uses the same number. Cache bump to v=12.
 - Added "بدون شحن" (0 ج.م) to the governorate menu, first and selected by default (Aslam's yes). القاهرة 90 and محافظة أخرى 135 unchanged.
 - WhatsApp order text: with "بدون شحن" the total says "(بدون شحن)" and the customer is asked to write their governorate. Text built by orderText() in slicer-settings.js, tested in tests/order-text.test.mjs.
 - Cache bump to v=11, and config.js / slicer-settings.js imports now carry ?v=11 so returning visitors get the new files.
