@@ -41,4 +41,9 @@ const extra = orderText({ fileName: 'a.stl', grams: 5, qty: 1, color: 'أسود'
   governorate: CONFIG.noShippingOption, notes: '', material: 'PLA', placement: 'وضع المجسم: كما في الملف بدون تدوير' }, CONFIG);
 assert.match(extra, /الخامة: PLA\nاللون: أسود/); assert.match(extra, /الوزن: 5 جرام\nوضع المجسم/);
 assert.equal(CONFIG.materials.PLA.pricePerGram, 3);
+// Minimum never lowers a price (PETG 4/g, TPU 6/g).
+const P = (mat, g) => orderPrice(g, 0, 1, { ...CONFIG, pricePerGram: CONFIG.materials[mat].pricePerGram });
+assert.equal(P('PETG', 14).sub, 56); assert.equal(P('PETG', 14).minApplied, false);
+assert.equal(P('TPU', 14).sub, 84); assert.equal(P('PETG', 5).sub, 50); assert.equal(P('TPU', 8).sub, 50);
+assert.equal(P('PLA', 14.9).sub, 50); assert.equal(P('PLA', 16.8).sub, 51);
 console.log('trial extras OK');

@@ -95,7 +95,8 @@ export function orderPrice(grams, hours, qty, cfg) {
   let sub = priceFor(grams, hours, qty, cfg);
   const m = cfg.minimumOrder;
   const totalGrams = Math.round(gramsShown * qty * 10) / 10;
-  const minApplied = !!(m && m.price && totalGrams < m.underGrams);
+  // A minimum: it can raise the price of a small order, never lower it.
+  const minApplied = !!(m && m.price && totalGrams < m.underGrams && sub < m.price);
   if (minApplied) sub = m.price;
   return { each, sub, minApplied, totalGrams };
 }

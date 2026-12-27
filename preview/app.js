@@ -4,8 +4,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
-import { CONFIG } from '../config.js?v=13';
-import { buildOverrides, gramsFromUsage, orderPrice, orderText } from '../slicer-settings.js?v=13';
+import { CONFIG } from '../config.js?v=14';
+import { buildOverrides, gramsFromUsage, orderPrice, orderText } from '../slicer-settings.js?v=14';
 import { mergedPositions, orient, toBinarySTL, turn, faceDown, placementText } from './placement.js?v=1';
 
 const CURA_URL = 'https://cdn.jsdelivr.net/npm/@toybox-labs/cura-wasm@1.5.4/dist/es.js';
@@ -31,13 +31,17 @@ for (const [name, m] of Object.entries(MATS)) {
 }
 function fillColors() {
   const m = MATS[$('material').value]; $('color').innerHTML = '';
-  for (const c of m.colors || []) $('color').append(new Option(c, c));
+  for (const c of m.colors || []) { const [en, ar] = Array.isArray(c) ? c : [c, c]; $('color').append(new Option(ar, en)); }
   const none = !(m.colors && m.colors.length);
   $('color').hidden = none; $('colorText').hidden = !none;
 }
 fillColors();
 $('material').addEventListener('change', () => { fillColors(); quote && render(); });
-const chosenColor = () => ($('color').hidden ? $('colorText').value.trim() : $('color').value);
+// WhatsApp gets his own English name (which roll) with the Arabic name the customer saw.
+const chosenColor = () => {
+  if ($('color').hidden) return $('colorText').value.trim();
+  const o = $('color').selectedOptions[0]; return o ? `${o.value} (${o.textContent})` : '';
+};
 
 function showError(msg, err) { $('error').textContent = msg + (DEBUG && err ? ` [${err.name}: ${err.message}]` : ''); $('error').hidden = !msg; }
 

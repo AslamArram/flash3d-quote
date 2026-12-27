@@ -14,13 +14,19 @@ export const CONFIG = {
   currency: 'ج.م',
 
   // Materials for the trial page (Aslam, Dec 27: "Select main Material : PLA , PETG and TPU,
-  // then the color of each we use"). Only PLA is priced so far (his 3 EGP per gram).
-  // A material with pricePerGram or density null shows as "price coming soon" and can't be picked.
-  // colors: the names he picks to show; empty = the customer types the colour.
+  // then the color of each we use"). Prices per gram are his (PLA 3, PETG 4, TPU 6).
+  // Densities: PLA 1.24 as before; PETG 1.27 (Prusament PETG datasheet); TPU 1.20 (Bambu TPU 95A datasheet;
+  // Polymaker PolyFlex TPU95 lists 1.20-1.24). The 15% grams correction was only checked on his PLA prints.
+  // colors: [his English name (sent in WhatsApp), Arabic name (shown)]. Draft list from his orders sheet,
+  // not yet confirmed by him. A material with no price shows as "price coming soon" and can't be picked.
   materials: {
-    PLA:  { pricePerGram: 3,    densityGPerCm3: 1.24, colors: [] },
-    PETG: { pricePerGram: null, densityGPerCm3: null, colors: [] },
-    TPU:  { pricePerGram: null, densityGPerCm3: null, colors: [] },
+    PLA: { pricePerGram: 3, densityGPerCm3: 1.24, colors: [
+      ['White', 'أبيض'], ['Black', 'أسود'], ['Silver', 'فضي'], ['Red', 'أحمر'], ['Blue-Pepsi', 'أزرق بيبسي'],
+      ['Creamy beige', 'بيج كريمي'], ['Telemagenta', 'ماجنتا'], ['Yellow', 'أصفر'], ['Orange-Red', 'برتقالي محمر'],
+      ['Grass green', 'أخضر عشبي'], ['Dark grey', 'رمادي غامق'], ['Gold', 'ذهبي'],
+    ] },
+    PETG: { pricePerGram: 4, densityGPerCm3: 1.27, colors: [['Black', 'أسود']] },
+    TPU: { pricePerGram: 6, densityGPerCm3: 1.20, colors: [['Black', 'أسود']] },
   },
 
   // PLA density used to turn sliced volume (mm3) into grams.
