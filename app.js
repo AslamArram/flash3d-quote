@@ -4,9 +4,10 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
-import { CONFIG } from './config.js?v=16';
-import { buildOverrides, gramsFromUsage, orderPrice, orderText } from './slicer-settings.js?v=16';
-import { mergedPositions, orient, toBinarySTL, turn, faceDown, placementText } from './placement.js?v=16';
+import { CONFIG } from './config.js?v=17';
+import { buildOverrides, gramsFromUsage, orderPrice, orderText } from './slicer-settings.js?v=17';
+import { mergedPositions, orient, toBinarySTL, turn, faceDown, placementText } from './placement.js?v=17';
+import { read3mf } from './threemf.js?v=17';
 
 const CURA_URL = 'https://cdn.jsdelivr.net/npm/@toybox-labs/cura-wasm@1.5.4/dist/es.js';
 const $ = (id) => document.getElementById(id);
@@ -61,10 +62,15 @@ async function handle(file) {
   if (file.size > CONFIG.maxFileMB * 1024 * 1024) return showError(`الملف أكبر من ${CONFIG.maxFileMB} ميجا.`);
   $('fileInfo').textContent = `${file.name} • ${(file.size / 1024 / 1024).toFixed(1)} ميجا`;
   try {
-    const pos = mergedPositions(parseModel(await file.arrayBuffer(), ext));
+    const buf = await file.arrayBuffer();
+    let pos;
+    if (ext === '3mf') {
+      try { pos = read3mf(buf).positions; }                       // slicer projects (Orca/Bambu/Prusa) and plain 3MF
+      catch (e) { console.warn('3MF reader:', e); pos = mergedPositions(parseModel(buf, ext)); } // fall back to three's loader
+    } else pos = mergedPositions(parseModel(buf, ext));
     if (!(pos.length >= 9)) throw new Error('empty model');
     model = { fileName: file.name, pos };
-  } catch (e) { console.error(e); return showError('تعذّر قراءة الملف. تأكد أنه ملف مجسم سليم.', e); }
+  } catch (e) { console.error(e); return showError('تعذّر قراءة الملف. جرّب تصديره من برنامج التصميم أو السلايسر كملف STL ثم ارفعه.', e); }
   q = new THREE.Quaternion();
   $('place').hidden = false;
   placed();
